@@ -28,6 +28,12 @@ async function resolveHandler(path: string[], method: Method): Promise<Handler |
   }
   if (p === "keywords" && method === "GET") return (await import("@/lib/api-handlers/keywords")).GET as Handler;
 
+  if (p === "seasonal") {
+    const m = await import("@/lib/api-handlers/seasonal");
+    if (method === "GET") return m.GET;
+    if (method === "POST") return m.POST;
+  }
+
   if (p === "hunts") {
     const m = await import("@/lib/api-handlers/hunts");
     if (method === "GET") return m.GET as Handler;
