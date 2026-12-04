@@ -21,7 +21,7 @@ async function resolveHandler(path: string[], method: Method): Promise<Handler |
 
   if (path[0] === "ebay-seller" && path.length === 2) {
     const action = path[1];
-    if ((method === "GET" && ["status", "callback", "inventory"].includes(action))
+    if ((method === "GET" && ["status", "callback", "inventory", "active"].includes(action))
       || (method === "POST" && action === "connect")
       || (method === "DELETE" && action === "disconnect")) {
       return async (req) => (await import("@/lib/api-handlers/ebay-seller")).handleSeller(req, action);

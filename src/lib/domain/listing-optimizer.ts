@@ -8,12 +8,19 @@ export interface ListingEvidence {
 }
 
 const identityFields = ["Brand", "MPN", "Model", "Size", "Colour", "Color", "Pack Quantity", "Number in Pack"];
+const relatedFields = new Set(["Brand", "Colour", "Color", "Size"]);
 
-function aspect(listing: ListingEvidence, name: string) {
-  return Object.entries(listing.aspects).find(([key]) => key.toLowerCase() === name.toLowerCase())?.[1]?.trim();
+export function competitorEvidenceLevel(conflicts: string[]) {
+  if (conflicts.length === 0) return "potential_match";
+  return conflicts.every((field) => relatedFields.has(field)) ? "related_alternative" : "excluded";
 }
 
-export function analyzeListing(target: ListingEvidence, competitors: ListingEvidence[]) {
+function aspect(listing: ListingEvidence, name: string) {
+  const value = Object.entries(listing.aspects).find(([key]) => key.toLowerCase() === name.toLowerCase())?.[1]?.trim();
+  if (value && !/^(?:does\s*not\s*apply|not applicable|n\/?a|unknown)$/i.test(value)) return value;
+}
+
+export function analyzeListing<T extends ListingEvidence>(target: ListingEvidence, competitors: T[]) {
   const comparisons = competitors.map((listing) => {
     const conflicts = identityFields.filter((name) => {
       const own = aspect(target, name);

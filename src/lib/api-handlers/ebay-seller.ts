@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isNextResponse, requireSessionWorkspace } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
+import { getActiveListings, tradingScope } from "@/lib/providers/ebay-active-listings";
 import {
   EbaySellerRequestError, getSellerInventoryPage, inventoryScope, openRefreshToken,
   requestSellerToken, sealRefreshToken, sellerConfig,
@@ -46,7 +47,7 @@ export async function handleSeller(req: Request, action: string) {
     });
     const consent = new URL(config.auth);
     consent.search = new URLSearchParams({
-      client_id: config.clientId, redirect_uri: config.ruName, response_type: "code", scope: inventoryScope, state,
+      client_id: config.clientId, redirect_uri: config.ruName, response_type: "code", scope: `${inventoryScope} ${tradingScope}`, state,
     }).toString();
     return json({ consentUrl: consent.href });
   }
@@ -90,12 +91,17 @@ export async function handleSeller(req: Request, action: string) {
   if (!connected || !connection?.refreshCredential) return json({ error: "Connect your eBay account first." }, 409);
   const offset = Number(url.searchParams.get("offset") ?? "0");
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1_000_000) return json({ error: "Invalid offset." }, 400);
+  const pageNumber = Number(url.searchParams.get("page") ?? "1");
+  if (action === "active" && (!Number.isSafeInteger(pageNumber) || pageNumber < 1 || pageNumber > 500)) {
+    return json({ error: "Invalid listing page." }, 400);
+  }
   try {
     const token = await requestSellerToken(config, {
       grant_type: "refresh_token",
       refresh_token: openRefreshToken(config, workspaceId, connection.refreshCredential),
-      scope: inventoryScope,
+      scope: action === "active" ? tradingScope : inventoryScope,
     });
+    if (action === "active") return json(await getActiveListings(config.environment, token.access_token, pageNumber));
     const page = await getSellerInventoryPage(config, token.access_token, offset);
     return json(page);
   } catch (error) {
@@ -106,6 +112,6 @@ export async function handleSeller(req: Request, action: string) {
       return json({ error: "eBay rate limited this request. Try again shortly." }, 429,
         error.retryAfter ? { "Retry-After": error.retryAfter } : undefined);
     }
-    return json({ error: "eBay inventory is temporarily unavailable." }, 502);
+    return json({ error: "eBay seller data is temporarily unavailable." }, 502);
   }
 }

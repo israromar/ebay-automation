@@ -11,6 +11,8 @@ See [MCP feasibility](MCP_FEASIBILITY.md) for the reviewed versions, scopes, lim
 
 ## Analyze and propose changes
 
+The optimizer automatically loads the first page of active seller listings on open, using the developer app's seller OAuth connection and the Trading API's `GetMyeBaySelling` active list. This includes seller-managed listings without Inventory API SKUs. Use **Load more listings** for additional pages. Existing Inventory-only grants need a reconnect to add the Trading API scope. This app uses that broad scope only for the active listing read. Listing details and comparisons still use Browse.
+
 During the first smoke test, a live detail read succeeded for all three UK listings, the local read-only MCP exposed ten Browse/Taxonomy tools and returned a live US search, and CompSniper returned 53 relevant results from 60 raw US sold results for a control query. The control query tests connectivity and is unrelated to the seller's catalog.
 
 1. Inventory the account by listing ID, marketplace, native currency, format and variation. Record coverage and source freshness. Use the same site's performance and market data. The default research market is US, but a UK listing stays UK for a like-for-like analysis. Label a US launch study separately.

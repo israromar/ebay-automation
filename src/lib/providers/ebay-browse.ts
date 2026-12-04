@@ -50,6 +50,10 @@ interface BrowseItem {
   mpn?: string;
   color?: string;
   size?: string;
+  leafCategoryIds?: string[];
+  categoryId?: string;
+  conditionId?: string;
+  seller?: { username?: string };
 }
 
 /** Full listing view for the Source finder (any eBay site). */
@@ -58,6 +62,9 @@ export interface EbayListingForSourcing extends EbayItemDetails {
   images: string[];
   aspects: Record<string, string>;
   brand: string | null;
+  categoryId?: string;
+  conditionId?: string;
+  sellerUsername?: string;
 }
 
 interface TokenCache {
@@ -180,6 +187,24 @@ export class EbayBrowseApiProvider {
     return Boolean(this.config.clientId && this.config.clientSecret);
   }
 
+  async searchCompetitors(keyword: string, marketId: string, categoryId?: string, conditionId?: string) {
+    const market = ebayMarketplaceProfile(marketId);
+    const url = new URL(`${this.baseUrl}/buy/browse/v1/item_summary/search`);
+    url.searchParams.set("q", keyword);
+    url.searchParams.set("limit", "25");
+    if (categoryId) url.searchParams.set("category_ids", categoryId);
+    const filters = ["buyingOptions:{FIXED_PRICE}", `deliveryCountry:${market.country}`];
+    if (conditionId && /^\d+$/.test(conditionId)) filters.push(`conditionIds:{${conditionId}}`);
+    url.searchParams.set("filter", filters.join(","));
+    const response = await this.requestRaw(url, marketId);
+    if (!response.ok) throw new Error(`eBay competitor search failed (${response.status}).`);
+    const { itemSummaries = [] } = (response.json ?? {}) as { itemSummaries?: BrowseItem[] };
+    return itemSummaries.flatMap((item) => {
+      if (item.price?.currency !== market.currency || !item.title || !item.itemId) return [];
+      return [{ ...mapSummary(item), sellerUsername: item.seller?.username }];
+    });
+  }
+
   async searchProducts(input: EbaySearchInput): Promise<EbaySearchResult[]> {
     const wanted = Math.min(Math.max(input.limit ?? PAGE_SIZE, 1), 1000);
     const marketplace = ebayMarketplaceProfile(this.marketplaceId);
@@ -288,6 +313,9 @@ export class EbayBrowseApiProvider {
       images: [...new Set(images)],
       aspects,
       brand: item.brand ?? aspects.Brand ?? null,
+      categoryId: item.leafCategoryIds?.[0] ?? item.categoryId,
+      conditionId: item.conditionId,
+      sellerUsername: item.seller?.username,
     };
   }
 

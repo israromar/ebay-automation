@@ -49,7 +49,7 @@ MarketProof is a working product-discovery application, not a seller-analytics p
 
 ## Immediate posture
 
-The listing optimizer retrieves an active listing and up to four seller-selected comparisons from eBay Browse. It defaults to US/USD/en-US and supports UK as a selectable market. Its draft uses the target listing's existing fields. Competitor evidence flags conflicting item specifics and suggests field names for review. The comparison shows active asking prices and the retrieval timestamp.
+The listing optimizer automatically loads the connected seller's active listings through the developer app and Trading API. The paginated listing picker uses returned currency to suggest the marketplace. Analysis retrieves the chosen listing and up to four seller-selected comparisons from Browse. The optimizer defaults to US/USD/en-US and supports UK as a selectable market.
 
 The seller inventory page now supports read-only connection, local disconnect, and on-demand paginated inventory reads with retrieval timestamps. This is live retrieval from the Inventory API. A durable sync, offer coverage, orders and traffic ingestion still need implementation. The migration must be applied before using the seller page.
 

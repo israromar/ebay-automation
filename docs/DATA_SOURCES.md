@@ -23,6 +23,10 @@ Each source-derived observation should retain: provider and endpoint/report; acc
 
 ## Metric semantics
 
+The optimizer's seller picker uses the authenticated account's Trading API active list. Currency guides the initial marketplace selection when the user picks a listing. The user can verify or change the marketplace before analysis.
+
+Automatic competitor discovery uses the developer app's Browse access for the selected market. It searches two title queries within the known listing category and condition, then checks the highest-ranked listings individually. It excludes known duplicate sellers and model, part number, or pack conflicts. Differences in brand, color, or size are displayed separately as related alternatives and excluded from recommendation evidence. Automatic candidates still need a seller's review of product identity, variant, and delivery. Asking prices carry no completed-sales meaning.
+
 The listing optimizer labels Browse prices as active asking prices. Competitor item specifics identify fields to investigate. Only the target listing supplies values for the title draft.
 
 - `0` means the source reported zero for a compatible complete window.
