@@ -16,6 +16,7 @@ const SIDEBAR_KEY = "pulse-sidebar-collapsed";
 const nav = [
   { href: "/", label: "Hunt", icon: Flame },
   { href: "/seller", label: "eBay seller", icon: BookOpenCheck },
+  { href: "/optimizer", label: "Listing optimizer", icon: Search },
   { href: "/seasonal", label: "Seasonal studio", icon: CalendarDays },
   { href: "/source-finder", label: "Source finder", icon: ScanSearch },
   { href: "/import", label: "Terapeak import", icon: FileUp },

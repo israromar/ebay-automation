@@ -62,6 +62,8 @@ MCP is a second delivery interface over the same domain modules as the dashboard
 
 ## Open decisions before implementation
 
+The first optimizer accepts seller-selected comparisons. It flags conflicts in known identity fields and leaves equivalence for seller review. This keeps the evidence traceable while automated comparable selection is still pending.
+
 The first connection uses eBay's documented RuName and authorization-code flow, a workspace-bound state challenge, and encrypted refresh credentials. It defaults to Sandbox and requests only Inventory read access. Disconnect deletes the application's credential record. Sellers can manage the eBay-side grant in their eBay account.
 
 1. Deployment target for durable workers (Vercel cron within limits versus a dedicated local/hosted worker).

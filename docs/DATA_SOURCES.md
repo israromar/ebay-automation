@@ -23,6 +23,8 @@ Each source-derived observation should retain: provider and endpoint/report; acc
 
 ## Metric semantics
 
+The listing optimizer labels Browse prices as active asking prices. Competitor item specifics identify fields to investigate. Only the target listing supplies values for the title draft.
+
 - `0` means the source reported zero for a compatible complete window.
 - `UNKNOWN` means no trustworthy value was available.
 - `UNSUPPORTED` means the connected capability cannot provide it.

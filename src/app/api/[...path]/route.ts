@@ -17,6 +17,7 @@ function idCtx(id: string) {
 
 async function resolveHandler(path: string[], method: Method): Promise<Handler | null> {
   const p = path.join("/");
+  if (p === "listing-optimizer" && method === "POST") return (await import("@/lib/api-handlers/listing-optimizer")).POST;
 
   if (path[0] === "ebay-seller" && path.length === 2) {
     const action = path[1];
