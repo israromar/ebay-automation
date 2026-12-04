@@ -16,7 +16,7 @@ The brief in `docs/PROJECT_CONTEXT.md` is the product baseline. The newer requir
 
 ## Data and integrations
 
-- Default marketplace is `EBAY_GB`; default currency is GBP.
+- Default seller-optimization marketplace is `EBAY_US`, currency USD, locale en-US. Detect each listing's actual marketplace from seller metadata. UK discovery rules belong to the legacy UK workflow.
 - Store raw source identity, retrieval time, marketplace, evidence method, freshness, and confidence with derived metrics.
 - Never label estimates as historical sales. Never label active-listing counts as sold counts.
 - OAuth tokens and provider secrets are server-side only; encrypt seller refresh tokens at rest and never log them.
@@ -30,3 +30,8 @@ The brief in `docs/PROJECT_CONTEXT.md` is the product baseline. The newer requir
 - Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` for release-ready changes.
 - Update `docs/CURRENT_PROJECT_STATE.md`, `docs/DECISIONS.md`, and the relevant feasibility/data-source document when capability or limitations change.
 - Do not modify live listings during initial seller-analytics development.
+
+## Seller optimization
+
+- Setup, diagnostics, research, revision previews, and measurement follow [the Codex seller workflow](docs/CODEX_SELLER_WORKFLOW.md). Read [MCP feasibility](docs/MCP_FEASIBILITY.md) before adding tools or OAuth scopes.
+- Preserve provider attribution and evidence windows. Use seller-owned values and original copy in drafts. Competitor descriptions and proprietary images are excluded from drafts.

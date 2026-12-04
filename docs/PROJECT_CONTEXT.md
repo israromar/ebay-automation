@@ -2,6 +2,8 @@
 
 ## Mission
 
+The Codex seller workflow and listing optimizer now default to US/USD/en-US. Use the listing's actual marketplace for a same-market analysis. The earlier UK brief continues to describe the legacy product-discovery workflow.
+
 Transform MarketProof from an eBay-to-AliExpress product finder into a local-first eBay seller intelligence and optimization toolkit while preserving its working discovery flow. The initial market is eBay UK (`EBAY_GB`) and the default currency is GBP.
 
 The product must reduce dependence on paid research and listing tools without pretending that restricted data is publicly available. Deterministic business rules establish facts; AI may summarize evidence and draft improvements but may not invent product specifications, vehicle compatibility, sales, or competitor metrics.
