@@ -92,7 +92,7 @@ export default function ListingPage({ params }: { params: Promise<{ id: string }
         </div>
         {data.winner ? (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800">
-            <CheckCircle2 className="size-4" aria-hidden /> Winner
+            <CheckCircle2 className="size-4" aria-hidden /> Sourced candidate
           </span>
         ) : null}
       </header>

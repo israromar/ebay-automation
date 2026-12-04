@@ -147,4 +147,10 @@ scripts/build-extension.ts esbuild bundle + manifest + icons + zip
 
 ## Deploy
 
+### Read-only eBay seller inventory
+
+Apply the Prisma migrations with `npm run db:migrate` on the intended database. Register your app's HTTPS `/api/ebay-seller/callback` URL as the eBay RuName accept URL. Configure `EBAY_SELLER_RUNAME`, `EBAY_SELLER_ENCRYPTION_KEY`, and `EBAY_SELLER_ENV` as shown in the environment template. The existing eBay client ID and secret must match the seller environment. Open **eBay seller**, grant inventory read access, then select **Load inventory**.
+
+The view retrieves seller SKUs from the Inventory API. Coverage depends on how inventory was created and managed in eBay. Disconnect removes the application's stored credential. Keep the encryption key stable across restarts. Changing it requires reconnecting.
+
 See [`docs/deploy-supabase-vercel.md`](docs/deploy-supabase-vercel.md).

@@ -105,7 +105,7 @@ async function render(state?: { busy?: string; error?: string }) {
         exact ? "exact · eBay purchase history" : listing.demandTier.toLowerCase(),
       ),
     );
-    if (listing.winner) row.append(el("span", { class: "pill ok" }, "Winner"));
+    if (listing.winner) row.append(el("span", { class: "pill ok" }, "Sourced candidate"));
   } else if (listing) {
     row.append(el("span", { class: "muted" }, "Tracked · sold count pending"));
   } else if (!error) {

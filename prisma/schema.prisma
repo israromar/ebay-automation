@@ -19,6 +19,7 @@ model User {
 }
 
 model Workspace {
+  ebaySellerConnection EbaySellerConnection?
   id              String           @id @default(cuid())
   name            String
   userId          String
@@ -29,6 +30,16 @@ model Workspace {
   extensionTokens ExtensionToken[]
   sourceLookups   SourceLookup[]
   createdAt       DateTime         @default(now())
+}
+
+model EbaySellerConnection {
+  workspaceId String @id
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  environment String
+  stateHash String?
+  stateExpiresAt DateTime?
+  refreshCredential String?
+  refreshExpiresAt DateTime?
 }
 
 /// One row per workspace. All money in minor units (cents).

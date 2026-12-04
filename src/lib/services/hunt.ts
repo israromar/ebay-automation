@@ -142,7 +142,7 @@ export async function stepHunt(huntId: string, options?: { deadline?: number; de
         status: "COMPLETED",
         finishedAt: new Date(),
         winnerCount,
-        logJson: appendLog(hunt.logJson, `Done · ${winnerCount} winner(s) with trusted demand and a qualifying source`),
+        logJson: appendLog(hunt.logJson, `Done · ${winnerCount} sourced candidate(s) pending product qualification`),
       },
     });
   } catch (error) {

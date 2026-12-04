@@ -2,12 +2,13 @@ import { AlertTriangle, CheckCircle2, CircleDashed, Database, Puzzle, ShieldChec
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PRODUCT_QUALIFICATION_DEFAULTS as qualification } from "@/lib/domain/product-qualification";
 
 const rules = [
   ["eBay price", "£50 minimum"],
-  ["Verified demand", "3 sellers × 20 units in rolling 30 days"],
-  ["Supplier orders", "500+ on the matched listing"],
-  ["Supplier reputation", "4.5/5 minimum; metric scale retained"],
+  ["Verified demand", `${qualification.minCompetitors} sellers × ${qualification.minVerifiedSales} verified sales in rolling 30 days`],
+  ["Supplier sales", `${qualification.minSupplierSales}+ verified seller sales`],
+  ["Supplier reputation", `${qualification.minSupplierRating}/5 minimum on a verified five-star scale`],
   ["Target margin", "20% after fees, shipping and allowances"],
   ["Category", "Beauty excluded; automotive receives priority"],
 ];

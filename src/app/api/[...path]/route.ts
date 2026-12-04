@@ -18,6 +18,15 @@ function idCtx(id: string) {
 async function resolveHandler(path: string[], method: Method): Promise<Handler | null> {
   const p = path.join("/");
 
+  if (path[0] === "ebay-seller" && path.length === 2) {
+    const action = path[1];
+    if ((method === "GET" && ["status", "callback", "inventory"].includes(action))
+      || (method === "POST" && action === "connect")
+      || (method === "DELETE" && action === "disconnect")) {
+      return async (req) => (await import("@/lib/api-handlers/ebay-seller")).handleSeller(req, action);
+    }
+  }
+
   if (p === "auth/me" && method === "GET") return (await import("@/lib/api-handlers/auth-me")).GET as Handler;
   if (p === "auth/logout" && method === "POST") return (await import("@/lib/api-handlers/auth-logout")).POST as Handler;
 

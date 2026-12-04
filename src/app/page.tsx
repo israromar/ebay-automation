@@ -42,7 +42,7 @@ interface Integrations {
 }
 
 const VIEWS: Array<{ id: View; label: string; hint: string }> = [
-  { id: "winners", label: "Winners", hint: "Measured demand ≥ threshold and a qualifying AliExpress source" },
+  { id: "winners", label: "Sourced candidates", hint: "Listing-level demand signal and a potential AliExpress source" },
   { id: "watching", label: "Watching", hint: "Tracked daily until demand is measured, or no qualifying source yet" },
   { id: "all", label: "All tracked", hint: "Every listing the hunter is tracking" },
 ];
